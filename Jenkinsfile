@@ -1,7 +1,7 @@
 #!/usr/bin/env groovy
 
 @Library("jenkins-shared-lib") // Global library declaration
-//library identifier: "jenkins-shared-lib@master", retriever: modernSCM([$class: "GitSCMSource", remote: "", credentialsID: "github-cred"]) // Individual library declaration
+//library identifier: "jenkins-shared-lib@master", retriever: modernSCM([$class: "GitSCMSource", remote: "https://github.com/PeterOyelegbin/jenkins-shared-lib.git", credentialsID: "github-cred"]) // Individual library declaration
 
 def gv
 
@@ -43,9 +43,9 @@ pipeline {
       steps {
         script {
           buildApp()
-          // buildImage "peteroyelegbin/dotnetapp:alpine-1.0"
+          // buildImage "peteroyelegbin/dotnetapp:1.0"
           // dockerLogin()
-          // dockerPush "peteroyelegbin/dotnetapp:alpine-1.0"
+          // dockerPush "peteroyelegbin/dotnetapp:1.0"
         }
       }
     }
@@ -62,6 +62,10 @@ pipeline {
         script {
           gv.deployApp()
           echo "Deploying to ${ENV}"
+          def dockerCmd = 'docker run -p 3080:3080 -d peteroyelegbin/dotnetapp:1.0'
+          // sshagent(["ec2-server-key"]){
+            // sh "ssh -o StrictHostKeyChecking=no ec2-user@172.81.23.6 ${dockerCmd}"
+          // }
         }
       }
     }
